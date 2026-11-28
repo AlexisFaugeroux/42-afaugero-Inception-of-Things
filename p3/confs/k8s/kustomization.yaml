@@ -8,3 +8,4 @@ resources:
   - front/
   - media/
   - nginx-media/
+  - studio/
