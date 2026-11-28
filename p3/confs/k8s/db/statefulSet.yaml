@@ -42,9 +42,9 @@ spec:
                 - sh
                 - -c
                 - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
-            periodSeconds: 10 # check every 5s
+            periodSeconds: 10 # check every 10s
             timeoutSeconds: 5
-            failureThreshold: 30 # restarts container after 30 failures
+            failureThreshold: 30 # restarts container after 30 failures (5 min max to start)
           readinessProbe:
             exec:
               command:
@@ -53,17 +53,17 @@ spec:
                 - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
             periodSeconds: 10 # check every 10s
             timeoutSeconds: 5
-            failureThreshold: 3 # restarts container after 3 failures
-            successThreshold: 1
+            failureThreshold: 3 # removes pod from Service endpoints after 3 failures (no restart)
+            successThreshold: 1 # back in Service endpoints after 1 success
           livenessProbe:
             exec:
               command:
                 - sh
                 - -c
                 - pg_isready -U "$POSTGRES_USER" -d "$POSTGRES_DB"
-            periodSeconds: 10
+            periodSeconds: 10 # check every 10s
             timeoutSeconds: 5
-            failureThreshold: 3
+            failureThreshold: 3 # restarts container after 3 failures
           volumeMounts:
             - name: db-data
               mountPath: /var/lib/postgresql/data
