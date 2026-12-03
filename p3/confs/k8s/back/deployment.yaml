@@ -60,13 +60,14 @@ spec:
               cpu: 100m
               memory: 256Mi
             limits:
-              memory: 512Mi
+              memory: 2Gi
           # Startup = migration + archives extraction + seed -> can take a while
           # Liveness and readiness are disabled until the probe succeeds
           startupProbe:
             tcpSocket:
               port: http
             periodSeconds: 5
+            failureThreshold: 60
           livenessProbe:
             tcpSocket:
               port: 8080
