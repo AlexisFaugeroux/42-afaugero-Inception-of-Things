@@ -7,4 +7,4 @@ resources:
   - service.yaml
 images:
   - name: alexisfaugeroux/makesomenoise-studio
-    newTag: v1
+    newTag: v2
