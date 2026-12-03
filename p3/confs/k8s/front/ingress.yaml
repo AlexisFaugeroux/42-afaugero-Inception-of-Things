@@ -6,7 +6,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: front.localhost
+    - host: msn.localhost
       http:
         paths:
           - path: /

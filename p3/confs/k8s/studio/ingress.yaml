@@ -6,10 +6,10 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: studio.localhost
+    - host: msn.localhost
       http:
         paths:
-          - path: /
+          - path: /studio/
             pathType: Prefix
             backend:
               service:

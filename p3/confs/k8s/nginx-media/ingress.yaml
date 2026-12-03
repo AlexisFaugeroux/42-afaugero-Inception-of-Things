@@ -6,10 +6,24 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-    - host: media.localhost
+    - host: msn.localhost
       http:
         paths:
-          - path: /
+          - path: /samples/
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-media
+                port:
+                  number: 80
+          - path: /tracks/
+            pathType: Prefix
+            backend:
+              service:
+                name: nginx-media
+                port:
+                  number: 80
+          - path: /avatars/
             pathType: Prefix
             backend:
               service:
