@@ -43,7 +43,7 @@ spec:
             periodSeconds: 10
           readinessProbe:
             httpGet:
-              path: /
+              path: /studio/
               port: http
             timeoutSeconds: 2
             failureThreshold: 3
