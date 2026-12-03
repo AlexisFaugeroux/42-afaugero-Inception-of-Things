@@ -15,11 +15,11 @@ spec:
               service:
                 name: back
                 port:
-                  number: 80
+                  number: 8080
           - path: /documentation
             pathType: Prefix
             backend:
               service:
                 name: back
                 port:
-                  number: 80
+                  number: 8080
